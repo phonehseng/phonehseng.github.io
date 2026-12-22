@@ -4,7 +4,11 @@ The home page is `index.html`, its look is `site.css`, and `chip.js` moves the c
 
 **Change the words**
 
-All text is plain HTML in `index.html`. Each `<section class="beat">` is one stop of the film, and `data-from` and `data-to` say which frames play while it is on screen.
+All text is plain HTML in `index.html`.
+
+**After changing styles, scripts or pictures**
+
+Run `python render/stamp.py`. It puts a version on each file's address, so returning visitors do not get the new page with old saved styles. To have git refuse a commit when this was forgotten, run `git config core.hooksPath .githooks` once in each new copy of this folder.
 
 **Update your résumé**
 
@@ -68,4 +72,4 @@ Hosting instructions checked against GitHub's documentation on September 14, 202
 
 **Credits**
 
-The chip is an original model, drawn by `render/chip.py`. The typeface is [Geist](https://github.com/vercel/geist-font), SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. The clips in `previews/` show the real projects: Clear Home's map from when it was online, the Letters demo, a training run in the learning lab sped up, and screenshots of Atlas. The DisplayFlip one is a drawing that uses the program's own message and button pictures. The compiler runs on [Pyodide](https://pyodide.org), loaded from jsDelivr when someone presses Run. `og-image.jpg` is a frame of the film, shown when someone shares the link.
+The chip is an original model, drawn by `render/chip.py`. Headings are set in [Archivo](https://github.com/Omnibus-Type/Archivo) and everything else in [Geist](https://github.com/vercel/geist-font), both SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. The clips in `previews/` show the real projects: Clear Home's map from when it was online, the Letters demo, a training run in the learning lab sped up, and screenshots of Atlas. The DisplayFlip one is a drawing that uses the program's own message and button pictures. The compiler runs on [Pyodide](https://pyodide.org), loaded from jsDelivr when someone presses Run. `og-image.jpg` is a frame of the film, shown when someone shares the link.

@@ -102,7 +102,7 @@ int main(void) {
   }
 
   function start() {
-    worker = new Worker('compiler/worker.js');
+    worker = new Worker('compiler/worker.js?v=5c72f6ef');
     worker.onerror = () => { stop(); say('The compiler could not start here. The code is on GitHub.', 'note'); };
     worker.onmessage = ({ data }) => {
       if (data.ready) {

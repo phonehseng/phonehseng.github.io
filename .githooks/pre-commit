@@ -1,0 +1,3 @@
+#!/bin/sh
+# stops a commit whose file versions are out of date, so returning visitors never get mismatched files
+python render/stamp.py --check

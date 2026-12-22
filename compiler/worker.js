@@ -8,7 +8,7 @@ importScripts(PYODIDE + 'pyodide.js');
 const ready = (async () => {
   const [py, zip] = await Promise.all([
     loadPyodide({ indexURL: PYODIDE }),
-    fetch('pycc.zip').then(r => { if (!r.ok) throw new Error('the compiler did not load'); return r.arrayBuffer(); }),
+    fetch('pycc.zip?v=971c7b2e').then(r => { if (!r.ok) throw new Error('the compiler did not load'); return r.arrayBuffer(); }),
   ]);
   py.unpackArchive(zip, 'zip', { extractDir: '/pycc' });
   py.runPython(`
