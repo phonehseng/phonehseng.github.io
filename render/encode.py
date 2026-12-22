@@ -1,5 +1,5 @@
 # turns rendered png frames into the webp frames the page loads, adding a soft bloom around bright metal
-# run: python render/encode.py C:/chip-frames/wide chip/wide 2560 55
+# run: python render/encode.py C:/chip-frames/wide chip/wide 2560 48
 # or one picture: python render/encode.py C:/chip-frames/wide/0050.png chip/still-wide.webp 3840 80
 import os
 import sys
@@ -36,8 +36,7 @@ if __name__ == "__main__":
         print(f"{encode((src, dst, width, quality)) / 1e3:.0f} KB")
         sys.exit()
     os.makedirs(dst, exist_ok=True)
-    # the opening plays by itself and keeps every frame. after it, scrolling looks as smooth with every other one
-    names = sorted(n for n in os.listdir(src) if n.endswith(".png") and (int(n[:-4]) <= 50 or int(n[:-4]) % 2 == 0))
+    names = sorted(n for n in os.listdir(src) if n.endswith(".png"))
     jobs = [(os.path.join(src, n), os.path.join(dst, n[:-4] + ".webp"), width, quality) for n in names]
     with ProcessPoolExecutor(10) as pool:
         sizes = list(pool.map(encode, jobs, chunksize=4))

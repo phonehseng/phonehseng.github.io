@@ -1,4 +1,4 @@
-/* the look of the home and résumé pages: gold on black, one typeface, very little else
+/* the look of the home and résumé pages: gold on black, wide lettering like the marking on the chip for headings, a plain face for everything else
    the background must stay pure black so the rendered frames have no visible edge */
 :root {
   color-scheme: dark;
@@ -23,9 +23,10 @@ body {
 }
 h1, h2, p, dl, dd, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1, h2 { font-weight: 400; text-wrap: balance; }
-h1 { font-size: clamp(54px, 7.4vw, 136px); line-height: .95; letter-spacing: -.045em; }
-h2 { font-size: clamp(36px, 4.5vw, 76px); line-height: 1.02; letter-spacing: -.035em; }
+h1, h2, .name { font-family: 'Archivo', 'Geist', Arial, sans-serif; font-stretch: 125%; font-weight: 500; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.9vw, 110px); line-height: .98; letter-spacing: -.035em; }
+h2 { font-size: clamp(29px, 3.5vw, 60px); line-height: 1.06; letter-spacing: -.03em; }
 p { text-wrap: pretty; }
 a { color: inherit; }
 ::selection { background: var(--gold); color: #000; }
@@ -43,7 +44,7 @@ a { color: inherit; }
   font-size: 15px;
   pointer-events: none;
 }
-.top a { text-decoration: none; pointer-events: auto; padding: 8px 0; }
+.top a { text-decoration: none; pointer-events: auto; padding: 8px 0; white-space: nowrap; }
 .top nav { display: flex; gap: clamp(16px, 2.4vw, 34px); color: var(--soft); }
 .top nav a:hover, .name:hover { color: var(--gold); }
 
@@ -71,14 +72,15 @@ html:not(.js) .stage picture { height: 100vh; height: 100svh; }
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px;
 }
 .words > * { max-width: 21em; }
-.words > h1, .words > h2 { max-width: 6em; }
+.words > h1, .words > h2 { max-width: 7em; }
 .words .lead { color: #d8cebb; font-size: clamp(19px, 1.5vw, 24px); line-height: 1.45; max-width: 15.5em; }
 .skills { background: #000; }
 
 .js .film { height: 260vh; }
 .js .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
-.js .words { position: absolute; inset: 0; min-height: 0; height: 100vh; height: 100svh; }
-.js .skills { background: none; opacity: 0; visibility: hidden; }
+.js .words { position: absolute; inset: 0; min-height: 0; height: 100vh; height: 100svh; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.js .words.up { opacity: 1; visibility: visible; transition-delay: .15s; }
+.js .skills { background: none; }
 /* the film covers the still until it comes to rest */
 .js .resting canvas { visibility: hidden; }
 .js .stage picture { visibility: hidden; }
@@ -86,7 +88,7 @@ html:not(.js) .stage picture { height: 100vh; height: 100svh; }
 
 .layers { width: min(21em, 100%); }
 .layers div { padding: 18px 0; border-top: 1px solid var(--line); transition: opacity .5s; }
-.js .layers div { opacity: .3; }
+.js .layers div { opacity: .55; }
 .js .layers div.lit { opacity: 1; }
 .layers dt { font-size: 22px; letter-spacing: -.01em; color: var(--gold); }
 .layers dd { color: #d8cebb; font-size: 17px; }
@@ -136,7 +138,7 @@ html:not(.js) .stage picture { height: 100vh; height: 100svh; }
 
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(60px, 9vh, 100px) clamp(24px, 3.4vw, 60px); }
 .grid .shot { aspect-ratio: 16 / 10; margin-bottom: 24px; }
-.grid h2 { font-size: clamp(26px, 2.3vw, 38px); letter-spacing: -.025em; margin-bottom: 10px; }
+.grid h2 { font-size: clamp(22px, 1.8vw, 30px); letter-spacing: -.02em; margin-bottom: 10px; }
 .grid p { max-width: 34em; }
 .grid .made { margin-top: 10px; }
 
@@ -154,9 +156,11 @@ html:not(.js) .stage picture { height: 100vh; height: 100svh; }
 .about a:hover { color: var(--gold); }
 
 .contact { max-width: 1720px; margin-inline: auto; padding: 0 var(--edge) 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; }
-.contact img { order: 1; width: 100%; height: auto; display: block; }
+.contact img { order: 1; width: 100%; height: auto; display: block; animation: glow 7s ease-in-out infinite alternate; }
+/* light slowly rising and falling on the finished chip */
+@keyframes glow { from { filter: brightness(.7); } to { filter: brightness(1.3); } }
 .contact > div { display: grid; gap: 22px; justify-items: start; }
-.contact h2 { font-size: clamp(44px, 6vw, 104px); }
+.contact h2 { font-size: clamp(36px, 4.6vw, 80px); }
 .contact p { color: var(--soft); max-width: 24em; }
 
 .foot { display: flex; justify-content: space-between; gap: 20px; padding: 22px var(--edge); color: var(--faint); font-size: 14px; }
@@ -193,7 +197,8 @@ dialog .quiet { margin-top: 12px; }
 @media (max-width: 760px) {
   body { font-size: 17px; }
   .top { font-size: 14px; padding-top: 12px; }
-  .top nav { gap: 14px; }
+  .top nav { gap: 12px; }
+  .name { font-size: 13px; }
   .feature-words, .grid, .jobs li, .about { grid-template-columns: minmax(0, 1fr); }
   .feature .shot { aspect-ratio: 16 / 10; }
   .about { gap: 24px; }
@@ -204,13 +209,18 @@ dialog .quiet { margin-top: 12px; }
   .lines span { padding-right: 10px; }
   .result { min-height: 290px; }
 }
+@media (max-width: 380px) {
+  .top { font-size: 13px; gap: 12px; }
+  .top nav { gap: 9px; }
+  .name { font-size: 12px; }
+}
 /* short, wide windows such as a phone on its side */
 @media (max-height: 560px) and (min-aspect-ratio: 17/20) {
   .words { padding-block: 56px 30px; gap: 10px; font-size: 15px; }
-  .words h2 { font-size: 30px; }
+  .words h2 { font-size: 25px; }
   .words .lead { font-size: 16px; }
   .layers div { padding: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }

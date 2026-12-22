@@ -1,4 +1,4 @@
-// opens the rendered chip at the top of the home page as you scroll, and plays the project previews below it
+// opens the rendered chip at the top of the home page, by itself or as you scroll, and plays the project previews below it
 // everything after the chip scrolls the ordinary way
 'use strict';
 
@@ -34,12 +34,25 @@
     let drawn = -1, seen = -1, last = 0, dirty = true;
     const began = performance.now();
 
-    // frames after the opening exist only in even numbers, see render/encode.py
+    // left alone, the chip opens and closes by itself. scrolling takes over at once
+    const PATIENCE = 1200;       // milliseconds without scrolling before it starts
+    const PACE = 28;             // frames a second, averaged over one opening or closing
+    let moved = began, lastY = scrollY, leg = null;
+
+    function idle(t) {
+      if (!leg || t > leg.start + leg.time + leg.hold) {
+        // open first, unless it is already open
+        const to = leg ? (leg.to === LAST ? REST : LAST) : (now > LAST - 10 ? REST : LAST);
+        leg = { from: now, to, start: t, time: Math.abs(to - now) / PACE * 1000, hold: to === LAST ? 1200 : 2600 };
+      }
+      return leg.from + (leg.to - leg.from) * ease(clamp((t - leg.start) / Math.max(1, leg.time)));
+    }
+
     function order() {
       const list = new Set();
       if (intro) for (let i = 0; i <= REST; i++) list.add(i);
       // coarse to fine, so any scroll position soon has something close to show
-      for (const step of navigator.connection?.saveData ? [16, 8] : [16, 8, 4, 2]) {
+      for (const step of navigator.connection?.saveData ? [16, 8] : [16, 8, 4, 2, 1]) {
         for (let i = REST - REST % step; i <= LAST; i += step) if (i >= REST) list.add(i);
       }
       return [...list.add(LAST)];
@@ -97,11 +110,6 @@
       drawn = k;
     }
 
-    function show(el, o) {
-      el.style.opacity = o.toFixed(3);
-      el.style.visibility = o > 0.02 ? 'visible' : 'hidden';
-    }
-
     function tick(t) {
       requestAnimationFrame(tick);
       const dt = Math.min(0.05, (t - last) / 1000);
@@ -116,9 +124,12 @@
         if (now >= REST || scrollY > 20 || t - began > 3500) { intro = false; now = Math.max(now, REST); }
         dirty = true;
       }
+      if (scrollY !== lastY || intro) { moved = t; lastY = scrollY; leg = null; }
+      const alone = t - moved > PATIENCE;
       const goal = REST + (LAST - REST) * p;
       const before = now;
-      if (!intro) {
+      if (alone) now = idle(t);
+      else if (!intro) {
         now += (goal - now) * (1 - Math.exp(-dt * 16));
         if (Math.abs(goal - now) < 0.05) now = goal;
       }
@@ -126,17 +137,19 @@
       seen = p;
       dirty = false;
 
-      const i = Math.round(now), way = goal < now ? -1 : 1;
+      const i = Math.round(now), way = now < before ? -1 : 1;
       decode(nearest(i, x => files[x]));
       for (let d = 1; d <= 8; d++) decode(i + d * way);
       paint();
       // at rest the sharper still takes over from the film
       stage.classList.toggle('resting', !intro && now === REST);
 
-      show(hero, 1 - ease(clamp((p - 0.12) / 0.2)));
-      show(skills, ease(clamp((p - 0.36) / 0.16)));
+      // one set of words is always fully up, wherever the scrolling stops
+      hero.classList.toggle('up', p < 0.22);
+      skills.classList.toggle('up', p >= 0.22);
       for (const row of rows) row.classList.toggle('lit', p >= +row.dataset.lit);
-      stage.style.setProperty('--shade', ease(clamp((p - 0.2) / 0.2)).toFixed(3));
+      // the open chip reaches behind the words, so their side gets darker with it
+      stage.style.setProperty('--shade', ease(clamp((now - 66) / 30)).toFixed(3));
     }
 
     let width = 0, height = 0;
