@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- the home page. a rendered chip opens as you scroll, and each block on its die is one project
-     chip.js draws the frames, site.css holds the look, render/ holds the blender scene that made them -->
+<!-- the home page, meant to make sense in under a minute: who, the award, projects you can see working, experience, contact
+     chip.js opens the chip at the top and plays the previews, compiler/ runs the c compiler, site.css holds the look -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,197 +12,178 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Phone Hseng">
   <meta property="og:title" content="Phone Hseng">
-  <meta property="og:description" content="Computer science at Virginia Tech. Clear Home, a Rust PDF editor, a C compiler from scratch, and more. Scroll to open the chip.">
+  <meta property="og:description" content="Computer science at Virginia Tech. Clear Home, a Rust PDF editor, a C compiler from scratch, and more. Run the compiler in your browser.">
   <meta property="og:url" content="https://phonehseng.com/">
-  <meta property="og:image" content="https://phonehseng.com/og-image.jpg?v=4">
+  <meta property="og:image" content="https://phonehseng.com/og-image.jpg?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://phonehseng.com/og-image.jpg?v=4">
+  <meta name="twitter:image" content="https://phonehseng.com/og-image.jpg?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap">
   <link rel="stylesheet" href="site.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // the scrolling chip needs scripts and a visitor who is fine with motion. everyone else gets a still picture
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
+  </script>
 </head>
 <body>
-  <a class="skip" href="#more">Skip the chip</a>
+  <a class="skip" href="#work">Skip to projects</a>
 
   <header class="top">
     <a class="name" href="#top">Phone Hseng</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#experience">Experience</a>
       <a href="resume.html">Résumé</a>
+      <a href="mailto:phone@vt.edu">Email</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- every .beat owns a run of frames, data-from to data-to, spread over its own height -->
+    <!-- the picture stays put while this section scrolls by, and the chip opens -->
     <div class="film" id="film">
-      <div class="stage" aria-hidden="true">
-        <canvas></canvas>
-        <noscript><img src="chip/still.jpg" alt=""></noscript>
+      <div class="stage">
+        <picture aria-hidden="true">
+          <source media="(max-aspect-ratio: 17/20)" srcset="chip/still-tall.webp">
+          <img src="chip/still-wide.webp" alt="">
+        </picture>
+        <canvas aria-hidden="true"></canvas>
         <div class="scrim"></div>
-      </div>
-
-      <section class="beat hero" data-from="50" data-to="80" data-show="-1 0.5">
-        <div class="words">
+        <div class="words hero">
           <h1>Phone <br>Hseng</h1>
-          <p class="lead">Computer science at Virginia Tech, class of 2028. Looking for a summer software engineering internship.</p>
+          <p class="lead">Computer science at Virginia Tech, class of 2028. I build software people can use, and I’m looking for a summer internship.</p>
           <p class="actions">
             <a class="button" href="resume.html">Résumé</a>
+            <a class="quiet" href="mailto:phone@vt.edu">Email me</a>
             <a class="quiet" href="https://github.com/phonehseng">GitHub</a>
           </p>
         </div>
-      </section>
-
-      <section class="beat" data-from="80" data-to="122" style="--h:150">
-        <div class="words">
-          <h2>Phone, like a cell phone.</h2>
-          <p>I build software people can actually use. Before that I repaired the machines it runs on, twelve or more a day.</p>
-        </div>
-      </section>
-
-      <section class="beat" data-from="122" data-to="202" style="--h:260">
-        <div class="words">
+        <div class="words skills">
           <h2>What I work with</h2>
-          <!-- each row lights with its metal layer -->
+          <!-- each row lights as its metal layer lifts. data-lit is how far down the section that is, from 0 to 1 -->
           <dl class="layers">
-            <div data-lit="140"><dt>Languages</dt><dd>Python, C, C++, Rust, JavaScript, TypeScript</dd></div>
-            <div data-lit="160"><dt>AI</dt><dd>Local LLMs, Gemma and Gemini, document search, fine-tuning, OpenCV</dd></div>
-            <div data-lit="180"><dt>Systems</dt><dd>Linux, Docker, Google Cloud Run, Flask, FastAPI, Tauri, Git</dd></div>
+            <div data-lit="0.5"><dt>Languages</dt><dd>Python, C, C++, Rust, JavaScript, TypeScript</dd></div>
+            <div data-lit="0.65"><dt>AI</dt><dd>LLMs, document search, fine-tuning, OpenCV</dd></div>
+            <div data-lit="0.8"><dt>Systems</dt><dd>Linux, Docker, Google Cloud, Flask, FastAPI, Git</dd></div>
           </dl>
         </div>
-      </section>
-
-      <section class="beat" data-from="202" data-to="225" data-show="0.02 0.75" style="--h:100">
-        <div class="words">
-          <h2>Six projects, one&nbsp;die.</h2>
-        </div>
-      </section>
-
-      <section class="beat project" id="work" data-from="225" data-to="265" data-name="Clear Home">
-        <div class="words">
-          <h2>Clear Home</h2>
-          <p class="award">1st place of 23 teams, and Best Use of Google Cloud</p>
-          <p>Ask in plain words and get verified affordable homes, shelters, and rent help in Virginia. I led the team of four. We ran the AI on our own cloud GPU, and it answered only from 400+ places we checked by hand.</p>
-          <p class="made">Python, Flask, Gemma 4, Cloud Run, Google Maps</p>
-          <p class="actions">
-            <button class="button" type="button" data-demo="clear-home-hd.webp" data-title="The front page of Clear Home">See it running</button>
-            <a class="quiet" href="https://github.com/phonehseng/clearhome">Code</a>
-          </p>
-        </div>
-      </section>
-
-      <section class="beat project" data-from="265" data-to="305" data-name="Letters">
-        <div class="words">
-          <h2>Letters</h2>
-          <p>A desktop PDF editor and office suite for students, on Windows and macOS. It edits a PDF’s own text in its own fonts, and turns PDFs into Word files without moving a line.</p>
-          <p class="made">Rust, PDFium, Tauri, Svelte, TypeScript</p>
-          <p class="actions">
-            <button class="button" type="button" data-demo="letters-demo.mp4" data-title="Letters editing a lab report">Watch the demo</button>
-            <a class="quiet" href="https://github.com/phonehseng/Letters">Code</a>
-          </p>
-        </div>
-      </section>
-
-      <section class="beat project" data-from="305" data-to="345" data-name="C compiler">
-        <div class="words">
-          <h2>C compiler</h2>
-          <p>A C99 compiler and runtime written from scratch. It matches gcc’s sizes, catches leaks and use-after-free as they happen, and explains crashes in plain language. More than 7,000 tests keep it honest.</p>
-          <p class="made">Python, C</p>
-          <p class="actions"><a class="button" href="https://github.com/phonehseng/pycc">Read the code</a></p>
-        </div>
-      </section>
-
-      <section class="beat project" data-from="345" data-to="385" data-name="Learning lab">
-        <div class="words">
-          <h2>Self-play learning lab</h2>
-          <p>A neural network, written without any ML library, that learns chess only by playing itself. Nobody tells it what a queen is worth. It works that out, and lands near the values players have used for centuries.</p>
-          <p class="made">JavaScript, reinforcement learning, Web Workers. Private repo</p>
-        </div>
-      </section>
-
-      <section class="beat project" data-from="385" data-to="425" data-name="Atlas">
-        <div class="words">
-          <h2>Atlas</h2>
-          <p>A home theatre for your own films, and one guided installer that sets up the ten or so services behind it. When a request gets stuck, it finds out why and fixes what it can.</p>
-          <p class="made">Python, Go, JavaScript, Docker, Kotlin</p>
-          <p class="actions">
-            <button class="button" type="button" data-demo="atlas-demo.webp" data-title="Browsing films in Atlas">Watch the demo</button>
-            <a class="quiet" href="https://github.com/phonehseng/atlas">Code</a>
-          </p>
-        </div>
-      </section>
-
-      <section class="beat project" data-from="425" data-to="465" data-name="DisplayFlip">
-        <div class="words">
-          <h2>DisplayFlip</h2>
-          <p>One button moves a whole Windows desktop between monitors and a TV, with the windows and sound following. A native 770 KB program that adds about 20 milliseconds to Windows’ own switch.</p>
-          <p class="made">C++, Win32</p>
-          <p class="actions"><a class="button" href="https://github.com/phonehseng/DisplayFlip">Read the code</a></p>
-        </div>
-      </section>
-
-      <section class="beat last" data-from="465" data-to="520" data-show="0.78 1.14" style="--h:210">
-        <div class="words">
-          <p>Chip designers used to hide small drawings in the corners of their dies. Mine has a Hokie Bird.</p>
-        </div>
-      </section>
-
-      <!-- jumps between projects, shown only while the camera is over the die -->
-      <nav class="rail" id="rail" aria-label="Projects"></nav>
+      </div>
     </div>
 
-    <div class="page" id="more">
-      <section class="block" aria-labelledby="also">
-        <h2 id="also">Also on GitHub</h2>
-        <ul class="list">
-          <li><a href="https://github.com/phonehseng/Fnaf-automations"><b>Computer-vision agents</b><span>Programs that act from the screen alone, checked against a simulator and watched over so they recover from crashes on their own.</span><i>Python, OpenCV</i></a></li>
-          <li><a href="https://github.com/phonehseng/monitor-brightness"><b>Monitor Brightness</b><span>Dims external monitors from the Windows tray, the command line, or a Stream Deck dial.</span><i>Python</i></a></li>
-          <li><a href="https://github.com/phonehseng?tab=repositories"><b>Everything else</b><span>All of my public repositories.</span><i>GitHub</i></a></li>
-        </ul>
-      </section>
-
-      <section class="block about" id="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">I moved to Virginia three years ago, from New York City.</h2>
-        <div class="about-body">
-          <img src="phone.png" alt="Phone Hseng" width="168" height="168">
+    <div class="page">
+      <section class="feature" id="work" aria-labelledby="clear-home">
+        <div class="feature-words">
           <div>
-            <p>I was born in Queens, went to NEST+M and briefly to Brooklyn Tech, and now study computer science at Virginia Tech.</p>
-            <p>I like machine learning and training models, self-hosting servers, and homelab equipment. I use AI often, from reviewing big batches of code to sketching the outline of a new project.</p>
-            <p>Away from the keyboard I <a href="https://www.instagram.com/p/DazkkQ1lWrKghyXyDZOJaQEV7e8b8Yo6aHLZnA0/">climb</a> and <a href="https://www.instagram.com/reel/DaekfOYNGXn/">play guitar</a>, which I taught, along with ukulele, for two years. I’ve also tutored students and helped paint and assemble public art.</p>
+            <h2 id="clear-home">Clear Home</h2>
+            <p class="award">1st place of 23 teams, and Best Use of Google Cloud</p>
+          </div>
+          <div>
+            <p>Affordable housing is scattered across dozens of sites, and many listings are scams. I led a team of four that built one place to ask in plain words and get homes, shelters, and rent help from 400+ listings we checked by hand.</p>
+            <p class="made">Python, Flask, Gemma 4, Google Cloud. Built for a Google Developer Group hackathon, now offline</p>
+            <p class="actions"><a class="quiet" href="https://github.com/phonehseng/clearhome">Code</a></p>
           </div>
         </div>
+        <button class="shot" type="button" aria-label="Clear Home: browsing verified homes on a map">
+            <video src="previews/clear-home.mp4" poster="previews/clear-home.jpg" width="1600" height="800" muted loop playsinline preload="none"></video>
+          </button>
       </section>
 
-      <section class="block" aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-        <ol class="list jobs">
-          <li><b>Virginia Tech</b><span>B.S. in Computer Science. Software design and data structures, computer organization, problem solving in CS, calculus. Rock Climbing Club, Data Structures and Algorithms Club.</span><i>2026 to 2028</i></li>
-          <li><b>Micro Center, Service Technician</b><span>Board-level diagnosis and repair of PCs, laptops, and Apple devices, 12+ tickets a day. Certified by Apple, HP, Dell, Lenovo, and ASUS.</span><i>Apr to Aug 2026</i></li>
-          <li><b>Micro Center, Customer Service</b><span>Employee of the Month in December 2025 and a top-100 warranty seller across the chain. Promoted to technician.</span><i>2025 to 2026</i></li>
+      <section class="try" id="try" aria-labelledby="try-heading">
+        <div class="try-words">
+          <h2 id="try-heading">Run my C compiler</h2>
+          <p>C usually crashes without saying why. I wrote a compiler from scratch that explains the mistake in plain English. This program has a bug. Press Run, then fix it.</p>
+          <div class="picks" role="group" aria-label="Broken programs">
+            <button type="button" data-program="off_by_one.c" aria-pressed="true">Off by one</button>
+            <button type="button" data-program="use_after_free.c" aria-pressed="false">Use after free</button>
+            <button type="button" data-program="leak.c" aria-pressed="false">Memory leak</button>
+          </div>
+          <p class="made">Python, C, 7,000+ automated tests. Your code never leaves your browser</p>
+          <p class="actions"><a class="quiet" href="https://github.com/phonehseng/pycc">Code</a></p>
+        </div>
+        <div class="editor">
+          <div class="source">
+            <div class="lines" aria-hidden="true"></div>
+            <textarea aria-label="C program" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" rows="11"></textarea>
+          </div>
+          <div class="result">
+            <button class="button run" type="button">Run</button>
+            <output class="note" aria-live="polite">Press Run to find the bug.</output>
+          </div>
+        </div>
+        <noscript><p>The compiler needs JavaScript to run here.</p></noscript>
+      </section>
+
+      <section class="grid" aria-label="More projects">
+        <article>
+          <button class="shot" type="button" aria-label="Letters: editing the text of a lab report">
+            <video src="previews/letters.mp4" poster="previews/letters.jpg" width="1280" height="800" muted loop playsinline preload="none"></video>
+          </button>
+          <h2>Letters</h2>
+          <p>A desktop PDF editor for students. It edits a PDF’s own text and turns PDFs into Word files without scrambling the layout.</p>
+          <p class="made">Rust, TypeScript, Svelte, Tauri</p>
+          <p class="actions"><a class="quiet" href="https://github.com/phonehseng/Letters">Code</a></p>
+        </article>
+        <article>
+          <button class="shot" type="button" aria-label="Learning lab: a network teaching itself chess">
+            <video src="previews/learning-lab.mp4" poster="previews/learning-lab.jpg" width="1280" height="758" muted loop playsinline preload="none"></video>
+          </button>
+          <h2>Self-play learning lab</h2>
+          <p>A neural network I wrote without any ML library. It plays chess against itself, learns from the results, and charts what it thinks each piece is worth as it goes.</p>
+          <p class="made">JavaScript, reinforcement learning. Private repo</p>
+        </article>
+        <article>
+          <button class="shot" type="button" aria-label="Atlas: browsing films">
+            <video src="previews/atlas.mp4" poster="previews/atlas.jpg" width="1280" height="720" muted loop playsinline preload="none"></video>
+          </button>
+          <h2>Atlas</h2>
+          <p>A home theatre for your own films, with one installer that sets up the ten or so services behind it and fixes requests that get stuck.</p>
+          <p class="made">Python, Go, Docker, Kotlin</p>
+          <p class="actions"><a class="quiet" href="https://github.com/phonehseng/atlas">Code</a></p>
+        </article>
+        <article>
+          <button class="shot" type="button" aria-label="DisplayFlip: a drawing of one button moving a window to the TV and back">
+            <video src="previews/displayflip.mp4" poster="previews/displayflip.jpg" width="1280" height="800" muted loop playsinline preload="none"></video>
+          </button>
+          <h2>DisplayFlip</h2>
+          <p>One button moves a Windows desktop between monitors and a TV, with the windows and sound following. The whole program is 770 KB.</p>
+          <p class="made">C++, Win32</p>
+          <p class="actions"><a class="quiet" href="https://github.com/phonehseng/DisplayFlip">Code</a></p>
+        </article>
+      </section>
+
+      <section class="block" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ol class="jobs">
+          <li><b>Micro Center, Service Technician</b><span>Diagnosed and repaired PCs, laptops, and Apple devices, 12+ a day, and explained each problem in plain terms.</span><i>Apr to Aug 2026</i></li>
+          <li><b>Micro Center, Customer Service</b><span>Employee of the Month and a top-100 seller across the company. Promoted to technician.</span><i>2025 to 2026</i></li>
           <li><b>Planet Fitness, Member Services</b><span>Front desk, enrollment, and billing.</span><i>2024 to 2025</i></li>
         </ol>
       </section>
-    </div>
 
-    <!-- the same frames backwards: the lid comes down and the chip closes -->
-    <div class="film closing" id="contact">
-      <div class="stage" aria-hidden="true"><canvas></canvas><div class="scrim"></div></div>
-      <section class="beat" data-from="112" data-to="50" data-show="0.3 2" style="--h:220">
-        <div class="words">
-          <h2>Let’s make something.</h2>
-          <p>Hiring for a summer internship, or have a project or a question?</p>
-          <p class="actions">
-            <a class="button" href="mailto:phone@vt.edu">phone@vt.edu</a>
-            <a class="quiet" href="resume.html">Résumé</a>
-          </p>
+      <section class="block about" id="about" aria-labelledby="about-heading">
+        <img src="phone.png" alt="Phone Hseng" width="168" height="168">
+        <div>
+          <h2 id="about-heading">Phone, like a cell phone.</h2>
+          <p>I was born in Queens and moved to Virginia three years ago. I like training models, running my own servers, and fixing things, from laptops to other people’s C.</p>
+          <p>Away from the keyboard I <a href="https://www.instagram.com/p/DazkkQ1lWrKghyXyDZOJaQEV7e8b8Yo6aHLZnA0/">climb</a> and <a href="https://www.instagram.com/reel/DaekfOYNGXn/">play guitar</a>, which I taught for two years.</p>
         </div>
       </section>
     </div>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <img src="chip/die.webp" alt="The finished chip from above, with a small Hokie Bird in the corner" width="1600" height="1600" loading="lazy">
+      <div>
+        <h2 id="contact-heading">Let’s make something.</h2>
+        <p>Hiring for a summer internship, or just have a question? I’d like to hear from you.</p>
+        <p class="actions">
+          <a class="button" href="mailto:phone@vt.edu">phone@vt.edu</a>
+          <a class="quiet" href="resume.html">Résumé</a>
+        </p>
+        <p class="made">Chip designers used to hide small drawings in the corners of their dies. Mine has a Hokie Bird.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -210,11 +191,12 @@
     <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
   </footer>
 
-  <dialog id="demo" aria-label="Demo">
+  <dialog id="demo" aria-label="Preview">
     <div class="demo-body"></div>
     <button type="button" class="quiet" id="demo-close">Close</button>
   </dialog>
 
   <script src="chip.js"></script>
+  <script src="compiler/try.js"></script>
 </body>
 </html>

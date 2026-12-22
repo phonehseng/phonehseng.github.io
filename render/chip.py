@@ -599,8 +599,8 @@ def engrave(text, size, y, x=0.0, align="CENTER", spacing=1.0, font="C:/Windows/
     ob.parent = lid_root
 
 
-engrave("PHONE HSENG", 1.62, 0.6, spacing=1.08, font="C:/Windows/Fonts/segoeui.ttf")
-engrave("PH-1    BLACKSBURG VA    2028", 0.56, -1.05, spacing=1.2, font="C:/Windows/Fonts/segoeui.ttf")
+engrave("PHONE HSENG", 1.8, 0.65, spacing=1.06, font="C:/Windows/Fonts/seguisb.ttf")
+engrave("BLACKSBURG, VA   2028", 0.95, -1.35, spacing=1.12, font="C:/Windows/Fonts/seguisb.ttf")
 # the dot that marks pin one
 bpy.ops.mesh.primitive_cylinder_add(radius=0.26, depth=0.01, location=(-6.3, -6.3, 0.26), vertices=64)
 dot = bpy.context.object
