@@ -1,6 +1,6 @@
 # Your personal website
 
-The home page is `index.html`, its look is `site.css`, and `chip.js` opens and closes the chip at the top. The frames it shows are in `chip/wide` (computers) and `chip/tall` (phones). To see changes before publishing, run `python -m http.server` in this folder and open `http://localhost:8000`. Opening the file by double-clicking shows the words but not the chip, because browsers do not let a page opened that way load the frames.
+The home page is `index.html`, its look is `site.css`, and `chip.js` plays the videos. The chip at the top is `chip/open-wide.mp4` on computers and `chip/open-tall.mp4` on phones. To see changes before publishing, run `python -m http.server` in this folder and open `http://localhost:8000`.
 
 **Change the words**
 
@@ -16,21 +16,21 @@ Edit `resume-source.html`, print it to `Phone-Hseng-Resume.pdf`, then run `pytho
 
 **Render the chip again**
 
-`render/chip.py` builds and films the whole scene in Blender 5, so there is no model file to keep. The page uses frames 0 to 202, and frame 520 for the picture at the bottom. Rendering them takes roughly half an hour on a fast graphics card.
+`render/chip.py` builds and films the whole scene in Blender 5, so there is no model file to keep. The page uses frames 50 to 202, and frame 520 for the picture at the bottom. Rendering them takes roughly half an hour on a fast graphics card.
 
 ```
-blender -b -P render/chip.py -- --out C:/chip-frames/wide --range 0 202 --scale 200 --samples 96
-blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --range 0 202 --scale 150 --samples 96
+blender -b -P render/chip.py -- --out C:/chip-frames/wide --range 50 202 --scale 200 --samples 96
+blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --range 50 202 --scale 150 --samples 96
 blender -b -P render/chip.py -- --out C:/chip-frames/die --frames 520 --scale 200 --samples 128
-python render/encode.py C:/chip-frames/wide chip/wide 2240 40
-python render/encode.py C:/chip-frames/tall chip/tall 1170 50
+python render/film.py C:/chip-frames/wide chip/open-wide.mp4 2560 28
+python render/film.py C:/chip-frames/tall chip/open-tall.mp4 1170 26
 python render/encode.py C:/chip-frames/wide/0050.png chip/still-wide.webp 3840 80
 python render/encode.py C:/chip-frames/tall/0050.png chip/still-tall.webp 1350 80
 python render/encode.py C:/chip-frames/die/0520.png die.webp 3840 95
 ffmpeg -i die.webp -vf "crop=2160:2160,scale=1600:1600" -quality 80 chip/die.webp
 ```
 
-Frames that already exist are skipped, so use a new folder after changing the scene. Then raise `VERSION` in `chip.js`, so returning visitors get the new frames.
+Frames that already exist are skipped, so use a new folder after changing the scene. Then run `python render/stamp.py`.
 
 **Update the compiler on the page**
 

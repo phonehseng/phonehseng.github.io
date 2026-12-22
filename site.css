@@ -59,10 +59,12 @@ a { color: inherit; }
 
 /* the first screen: the chip with the words in front of it */
 .stage { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; }
-.stage picture, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.stage img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 68% 50%; }
-/* darkens the side the words sit on. chip.js raises --shade as the camera closes in */
-.scrim { position: absolute; inset: 0; opacity: var(--shade, 0); background: linear-gradient(90deg, #000 4%, #000e 24%, #0009 40%, #0000 62%); }
+.stage picture, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage img { width: 100%; height: 100%; display: block; }
+.stage img, .stage video { object-fit: cover; object-position: 68% 50%; }
+/* darkens the side the words sit on. chip.js adds .shaded while the open chip reaches behind them */
+.scrim { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; background: linear-gradient(90deg, #000 4%, #000e 24%, #0009 40%, #0000 62%); }
+.shaded .scrim { opacity: 1; }
 .words {
   position: relative; min-height: 100vh; min-height: 100svh;
   max-width: 1720px; margin-inline: auto; padding: 90px var(--edge);
@@ -71,10 +73,11 @@ a { color: inherit; }
 .words > * { max-width: 21em; }
 .words > h1 { max-width: 7em; }
 .words .lead { color: #d8cebb; font-size: clamp(19px, 1.5vw, 24px); line-height: 1.45; max-width: 15.5em; }
-/* the film covers the still until it comes to rest */
-.js .resting canvas { visibility: hidden; }
-.js .stage picture { visibility: hidden; }
-.js .resting picture { visibility: visible; }
+/* light finds the chip once, then the video takes over from the still picture */
+.js .stage picture { animation: light 1.6s ease-out; }
+@keyframes light { from { filter: brightness(0); } }
+.stage video { opacity: 0; }
+.stage.playing video { opacity: 1; }
 
 /* ordinary page */
 .page { max-width: 1720px; margin-inline: auto; padding: clamp(60px, 10vh, 120px) var(--edge); display: grid; gap: clamp(90px, 16vh, 180px); }
@@ -89,9 +92,10 @@ a { color: inherit; }
 .skills dd { color: #d8cebb; }
 
 /* project previews: dimmed a little so bright windows sit softly on black, full strength under the pointer */
-.shot { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #0d0b08; cursor: zoom-in; }
-.shot video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: brightness(.86) saturate(.92); transition: filter .5s; }
-.shot:hover video, .shot:focus-visible video { filter: none; }
+.shot { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #0d0b08 0 0 / cover; cursor: zoom-in; filter: brightness(.86) saturate(.92); transition: filter .5s, opacity 1.2s; }
+.shot.waiting { opacity: 0; }
+.shot video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.shot:hover, .shot:focus-visible { filter: none; }
 
 .feature .shot { aspect-ratio: 2; }
 .feature-words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 60px; margin-bottom: 40px; align-items: end; }
@@ -169,7 +173,7 @@ dialog .quiet { margin-top: 12px; }
 /* phones and other tall screens: the chip sits up top, the words below it */
 @media (max-aspect-ratio: 17/20) {
   .scrim { background: linear-gradient(0deg, #000 12%, #000e 38%, #0008 52%, #0000 68%); }
-  .stage img { object-position: 50% 50%; }
+  .stage img, .stage video { object-position: 50% 50%; }
   .words { justify-content: flex-end; padding-bottom: 44px; gap: 14px; }
   .words > *, .words .lead { max-width: 25em; }
   .words > h1 { max-width: none; }
