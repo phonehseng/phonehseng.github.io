@@ -1,6 +1,6 @@
 # Your personal website
 
-The home page is `index.html`, its look is `site.css`, and `chip.js` moves the chip as you scroll. The frames it shows are in `chip/wide` (computers) and `chip/tall` (phones). To see changes before publishing, run `python -m http.server` in this folder and open `http://localhost:8000`. Opening the file by double-clicking shows the words but not the chip, because browsers do not let a page opened that way load the frames.
+The home page is `index.html`, its look is `site.css`, and `chip.js` opens and closes the chip at the top. The frames it shows are in `chip/wide` (computers) and `chip/tall` (phones). To see changes before publishing, run `python -m http.server` in this folder and open `http://localhost:8000`. Opening the file by double-clicking shows the words but not the chip, because browsers do not let a page opened that way load the frames.
 
 **Change the words**
 

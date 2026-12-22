@@ -1,5 +1,4 @@
-// opens the rendered chip at the top of the home page, by itself or as you scroll, and plays the project previews below it
-// everything after the chip scrolls the ordinary way
+// opens and closes the rendered chip at the top of the home page, over and over, and plays the project previews below it
 'use strict';
 
 (() => {
@@ -9,67 +8,69 @@
   // ---------- the chip ----------
 
   const REST = 50;               // frames 0 to 50 play once by themselves: light finds the chip
-  const LAST = 202;              // scrolling runs from REST to here, where the layers hang open
+  const LAST = 202;              // the layers hang open
+  const PACE = 28;               // frames a second, averaged over one opening or closing
+  const OPEN = 1.2, CLOSED = 2.6; // seconds it waits at each end
   const KEEP = 16;               // decoded frames held at once, about 240 MB at full size
   const VERSION = 2;             // raise this when the frames are rendered again
 
-  // the page leaves the js class off for reduced motion, which shows a still picture instead
+  // the page leaves the js class off for visitors who get a still picture instead
   if (document.documentElement.classList.contains('js')) openChip();
 
   function openChip() {
-    const film = document.getElementById('film');
-    const stage = film.querySelector('.stage');
-    const canvas = film.querySelector('canvas');
-    const hero = film.querySelector('.hero');
-    const skills = film.querySelector('.skills');
-    const rows = [...film.querySelectorAll('[data-lit]')];
+    const stage = document.querySelector('.stage');
+    const canvas = stage.querySelector('canvas');
 
     // two renders exist: a wide one, and a tall one framed for phones
     let set = '';
     let files = [];              // compressed frames
     let decoded = new Map();     // the few ready to draw
     let decoding = new Set();
-    let now = scrollY < 10 ? 0 : REST;
-    let intro = scrollY < 10;
-    let drawn = -1, seen = -1, last = 0, dirty = true;
+    let now = 0;                 // the frame on screen, with a fraction
+    let intro = true;
+    let ready = false;           // enough frames are here for the chip to move smoothly
+    let clock = 0;               // seconds spent playing. it stops while the chip is off screen
+    let leg = null;              // the opening or closing under way
+    let drawn = -1, last = 0;
     const began = performance.now();
 
-    // left alone, the chip opens and closes by itself. scrolling takes over at once
-    const PATIENCE = 1200;       // milliseconds without scrolling before it starts
-    const PACE = 28;             // frames a second, averaged over one opening or closing
-    let moved = began, lastY = scrollY, leg = null;
-
-    function idle(t) {
-      if (!leg || t > leg.start + leg.time + leg.hold) {
-        // open first, unless it is already open
-        const to = leg ? (leg.to === LAST ? REST : LAST) : (now > LAST - 10 ? REST : LAST);
-        leg = { from: now, to, start: t, time: Math.abs(to - now) / PACE * 1000, hold: to === LAST ? 1200 : 2600 };
-      }
-      return leg.from + (leg.to - leg.from) * ease(clamp((t - leg.start) / Math.max(1, leg.time)));
+    function startLeg(to, wait) {
+      leg = { from: now, to, start: clock + wait, time: Math.abs(to - now) / PACE };
     }
 
-    function order() {
-      const list = new Set();
-      if (intro) for (let i = 0; i <= REST; i++) list.add(i);
-      // coarse to fine, so any scroll position soon has something close to show
-      for (const step of navigator.connection?.saveData ? [16, 8] : [16, 8, 4, 2, 1]) {
-        for (let i = REST - REST % step; i <= LAST; i += step) if (i >= REST) list.add(i);
+    // where the chip is at this moment. each leg is followed by a pause and then the way back
+    function position() {
+      if (clock > leg.start + leg.time) {
+        now = leg.to;
+        startLeg(leg.to === LAST ? REST : LAST, leg.to === LAST ? OPEN : CLOSED);
       }
-      return [...list.add(LAST)];
+      return leg.from + (leg.to - leg.from) * ease(clamp((clock - leg.start) / leg.time));
     }
 
     async function load() {
-      const mine = set, queue = order();
-      const worker = async () => {
-        while (queue.length && mine === set) {
-          const i = queue.shift();
-          try {
-            const r = await fetch(`chip/${mine}/${String(i).padStart(4, '0')}.webp?v=${VERSION}`);
-            if (r.ok && mine === set) { files[i] = await r.blob(); dirty = true; }
-          } catch { /* a missed frame is covered by its neighbours */ }
-        }
+      const mine = set;
+      const fetchAll = async queue => {
+        const worker = async () => {
+          while (queue.length && mine === set) {
+            const i = queue.shift();
+            try {
+              const r = await fetch(`chip/${mine}/${String(i).padStart(4, '0')}.webp?v=${VERSION}`);
+              if (r.ok) {
+                const file = await r.blob();
+                if (mine === set) files[i] = file;
+              }
+            } catch { /* a missed frame is covered by its neighbours */ }
+          }
+        };
+        await Promise.all(Array.from({ length: 8 }, worker));
       };
-      await Promise.all(Array.from({ length: 8 }, worker));
+      const range = (from, step) => Array.from({ length: Math.floor((LAST - from) / step) + 1 }, (_, n) => from + n * step);
+
+      if (intro) await fetchAll(range(0, 1).slice(0, REST));
+      // every other frame is enough to start moving, and the rest fill in behind
+      await fetchAll(range(REST, 2));
+      if (mine === set && files[LAST]) ready = true;
+      await fetchAll(range(REST + 1, 2));
     }
 
     function nearest(i, has) {
@@ -88,7 +89,6 @@
         if (mine !== set) return b.close();
         decoding.delete(i);
         decoded.set(i, b);
-        dirty = true;
         while (decoded.size > KEEP) {
           // drop whichever frame is furthest from where we are
           const far = [...decoded.keys()].reduce((a, k) => Math.abs(k - now) > Math.abs(a - now) ? k : a);
@@ -114,28 +114,18 @@
       requestAnimationFrame(tick);
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
-      const length = film.offsetHeight - innerHeight;
-      if (scrollY > length + innerHeight) return;
-      const p = clamp(scrollY / length);
+      if (scrollY > stage.offsetHeight) return;
 
+      const before = now;
       if (intro) {
         // wait for the opening frames, then play them at 30 a second. never hold the page up for them
         if (files[Math.min(REST, Math.floor(now) + 3)]) now += dt * 30;
-        if (now >= REST || scrollY > 20 || t - began > 3500) { intro = false; now = Math.max(now, REST); }
-        dirty = true;
+        if (now >= REST || t - began > 3500) { intro = false; now = REST; }
+      } else if (ready) {
+        clock += dt;
+        if (!leg) startLeg(LAST, OPEN);
+        now = position();
       }
-      if (scrollY !== lastY || intro) { moved = t; lastY = scrollY; leg = null; }
-      const alone = t - moved > PATIENCE;
-      const goal = REST + (LAST - REST) * p;
-      const before = now;
-      if (alone) now = idle(t);
-      else if (!intro) {
-        now += (goal - now) * (1 - Math.exp(-dt * 16));
-        if (Math.abs(goal - now) < 0.05) now = goal;
-      }
-      if (now === before && p === seen && !dirty) return;
-      seen = p;
-      dirty = false;
 
       const i = Math.round(now), way = now < before ? -1 : 1;
       decode(nearest(i, x => files[x]));
@@ -143,11 +133,6 @@
       paint();
       // at rest the sharper still takes over from the film
       stage.classList.toggle('resting', !intro && now === REST);
-
-      // one set of words is always fully up, wherever the scrolling stops
-      hero.classList.toggle('up', p < 0.22);
-      skills.classList.toggle('up', p >= 0.22);
-      for (const row of rows) row.classList.toggle('lit', p >= +row.dataset.lit);
       // the open chip reaches behind the words, so their side gets darker with it
       stage.style.setProperty('--shade', ease(clamp((now - 66) / 30)).toFixed(3));
     }
@@ -163,10 +148,13 @@
       canvas.width = Math.round(box.width * ratio);
       canvas.height = Math.round(box.height * ratio);
       drawn = -1;
-      dirty = true;
       const next = innerWidth / innerHeight < 0.85 ? 'tall' : 'wide';
       if (next === set) return;
+      // the other render starts over from the closed chip
+      if (set) { intro = false; now = REST; }
       set = next;
+      ready = false;
+      leg = null;
       files = [];
       decoded.forEach(b => b.close());
       decoded = new Map();
