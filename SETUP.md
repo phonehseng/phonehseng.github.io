@@ -12,16 +12,29 @@ Edit `resume-source.html`, print it to `Phone-Hseng-Resume.pdf`, then run `pytho
 
 **Render the chip again**
 
-`render/chip.py` builds and films the whole scene in Blender 5, so there is no model file to keep. A full set takes roughly half an hour on a fast graphics card.
+`render/chip.py` builds and films the whole scene in Blender 5, so there is no model file to keep. The page uses frames 0 to 202, and frame 520 for the picture at the bottom. Rendering them takes roughly half an hour on a fast graphics card.
 
 ```
-blender -b -P render/chip.py -- --out C:/chip-frames/wide --samples 160
-blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --samples 128
-python render/encode.py C:/chip-frames/wide chip/wide 1920 60
-python render/encode.py C:/chip-frames/tall chip/tall 780 58
+blender -b -P render/chip.py -- --out C:/chip-frames/wide --range 0 202 --scale 200 --samples 96
+blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --range 0 202 --scale 150 --samples 96
+blender -b -P render/chip.py -- --out C:/chip-frames/die --frames 520 --scale 200 --samples 128
+python render/encode.py C:/chip-frames/wide chip/wide 2240 40
+python render/encode.py C:/chip-frames/tall chip/tall 1170 50
+python render/encode.py C:/chip-frames/wide/0050.png chip/still-wide.webp 3840 80
+python render/encode.py C:/chip-frames/tall/0050.png chip/still-tall.webp 1350 80
+python render/encode.py C:/chip-frames/die/0520.png die.webp 3840 95
+ffmpeg -i die.webp -vf "crop=2160:2160,scale=1600:1600" -quality 80 chip/die.webp
 ```
 
 Frames that already exist are skipped, so use a new folder after changing the scene. Then raise `VERSION` in `chip.js`, so returning visitors get the new frames.
+
+**Update the compiler on the page**
+
+The home page runs a copy of [pycc](https://github.com/phonehseng/pycc) in the visitor's browser. After changing pycc, make a new copy from its folder:
+
+```
+git archive --format=zip -o C:/phonehseng.github.io/compiler/pycc.zip HEAD pycc LICENSE
+```
 
 **Put your website on phonehseng.com**
 
@@ -55,4 +68,4 @@ Hosting instructions checked against GitHub's documentation on September 14, 202
 
 **Credits**
 
-The chip is an original model, drawn by `render/chip.py`. The typeface is [Geist](https://github.com/vercel/geist-font), SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. `clear-home-hd.webp` is a recording of Clear Home from when it was online. `letters-demo.mp4` and `atlas-demo.webp` come from the demo recordings in those projects' repositories. `og-image.jpg` is a frame of the film, shown when someone shares the link.
+The chip is an original model, drawn by `render/chip.py`. The typeface is [Geist](https://github.com/vercel/geist-font), SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. The clips in `previews/` show the real projects: Clear Home's map from when it was online, the Letters demo, a training run in the learning lab sped up, and screenshots of Atlas. The DisplayFlip one is a drawing that uses the program's own message and button pictures. The compiler runs on [Pyodide](https://pyodide.org), loaded from jsDelivr when someone presses Run. `og-image.jpg` is a frame of the film, shown when someone shares the link.
