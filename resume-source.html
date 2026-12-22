@@ -10,6 +10,7 @@
   a { color: #000; }
   h1 { font-size: 19pt; text-align: center; margin: 0; }
   .contact { text-align: center; font-size: 9.6pt; margin: 1px 0 6px; }
+  .goal { text-align: center; font-style: italic; margin-bottom: 4px; }
   h2 { font-size: 11.2pt; font-variant: small-caps; margin: 7px 0 3px; padding-bottom: 1px; border-bottom: 1px solid #000; letter-spacing: .2px; }
   .row { display: flex; justify-content: space-between; gap: 12px; }
   .entry { margin-top: 3px; }
@@ -24,48 +25,52 @@
 </head>
 <body>
   <h1>Phone Hseng</h1>
-  <p class="contact">Reston, VA | phone@vt.edu | 301-978-6635 | <a href="https://github.com/phonehseng">GitHub</a> | <a href="https://phonehseng.com">phonehseng.com</a></p>
+  <p class="contact">Reston, VA | phone@vt.edu | 301-978-6635 | <a href="https://github.com/phonehseng">github.com/phonehseng</a> | <a href="https://phonehseng.com">phonehseng.com</a></p>
+  <p class="goal">Computer science student seeking a Summer 2027 software engineering internship</p>
 
   <h2>Education</h2>
   <div class="entry">
-    <div class="row"><span>B.S. in Computer Science</span><span>Aug 2026 – May 2028</span></div>
+    <div class="row"><span>B.S. in Computer Science</span><span>Expected May 2028</span></div>
     <div class="row sub"><span>Virginia Tech</span><span>Blacksburg, VA</span></div>
-    <p><b>Relevant Coursework:</b> Software Design and Data Structures, Intro to Software Design, Intro to Problem Solving in CS, Intro to Computer Organization I, Foundations of Engineering Practice, Calculus I, Calculus II</p>
+    <p><b>Relevant Coursework:</b> Data Structures, Software Design, Computer Organization, Problem Solving, Calculus</p>
     <p><b>Activities:</b> Rock Climbing Club, Data Structures and Algorithms Club</p>
   </div>
 
   <h2>Projects</h2>
   <div class="entry">
-    <div class="row"><span>Clear Home <span class="sub" style="font-weight:normal">| Python, Flask, Gemma 4, Google Cloud Run, Google Maps</span></span><span class="url">github.com/phonehseng/clearhome</span></div>
+    <div class="row"><span>Clear Home, AI Housing Assistant <span class="sub" style="font-weight:normal">| Python, Flask, Google Cloud, Gemma AI</span></span><span class="url">github.com/phonehseng/clearhome</span></div>
     <ul>
-      <li><b>Led a team of four to 1st place overall out of 23 teams, plus Best Use of Google Cloud</b>, at GDG Build with AI &times; Hacktoberfest 2026, building an AI assistant to help people find affordable homes, shelters, and rent help</li>
-      <li>Coordinated the team's work, set up the shared GitHub repository, and wrote a Git guide so all four members could work in parallel on their own branches</li>
-      <li>Built a review page where teammates checked and approved each of 400+ listings, so the AI only answered from information the team had verified</li>
-      <li>Deployed the AI model on our own Google Cloud server with a backup API, and added map search with walking and transit times</li>
+      <li><b>Led a team of four to 1st place out of 23 teams, plus Best Use of Google Cloud</b>, at a Google Developer Group hackathon, building a website that helps people find affordable housing</li>
+      <li>Simplified a search that is usually scattered and full of scams: people describe what they need in everyday words and get matching homes, shelters, and rent help from 400+ listings our team reviewed by hand</li>
+      <li>Coordinated the work and wrote a GitHub guide so all four of us could build at the same time</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span>C Compiler and Runtime <span class="sub" style="font-weight:normal">| Python, C</span></span><span class="url">github.com/phonehseng/pycc</span></div>
+    <div class="row"><span>C Compiler and Error Checker <span class="sub" style="font-weight:normal">| Python, C, automated testing</span></span><span class="url">github.com/phonehseng/pycc</span></div>
     <ul>
-      <li>Built a C compiler and runtime from scratch that runs students' C programs and explains crashes and memory bugs in plain language, checked by 7,000+ automated tests</li>
+      <li>Built a tool from scratch that shows beginners exactly why their C program crashed, pointing to the line and explaining it in plain English instead of leaving them guessing</li>
+      <li>Catches 10+ kinds of common errors, checked by 7,000+ automated tests</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span>LocalAI <span class="sub" style="font-weight:normal">| Python, FastAPI, Ollama, PyTorch</span></span><span class="url">Private repository</span></div>
+    <div class="row"><span>Letters, PDF Editor for Students <span class="sub" style="font-weight:normal">| Rust, TypeScript, Svelte, Tauri</span></span><span class="url">github.com/phonehseng/Letters</span></div>
     <ul>
-      <li>Built a private AI assistant that runs on my own PC, searches my documents, uses 35+ tools (email, calendar, web search), asks before risky actions, and learns from my corrections</li>
+      <li>Building a free desktop app that lets students edit, sign, and convert documents without uploading private files</li>
+      <li>Fixed the scrambled layouts that often come from turning a PDF into Word: every line of text stayed in place on 12 of 13 test documents</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span>Letters <span class="sub" style="font-weight:normal">| Rust, Tauri, Svelte, TypeScript</span></span><span class="url">github.com/phonehseng/Letters</span></div>
+    <div class="row"><span>LocalAI, Private AI Assistant <span class="sub" style="font-weight:normal">| Python, FastAPI, Ollama, PyTorch, LLMs</span></span><span class="url">Private repository</span></div>
     <ul>
-      <li>Building a free PDF editor and office suite for students that edits a PDF's own text and converts PDFs to Word without moving a line, for Windows and macOS</li>
+      <li>Built an AI assistant that can run entirely on my own computer, so personal information doesn’t have to go to an outside company</li>
+      <li>Searches my documents, handles email and calendar tasks, and asks permission before risky actions</li>
     </ul>
   </div>
+
   <div class="entry">
-    <div class="row"><span>DisplayFlip <span class="sub" style="font-weight:normal">| C++</span></span><span class="url">github.com/phonehseng/DisplayFlip</span></div>
+    <div class="row"><span>DisplayFlip, Windows Screen Switcher <span class="sub" style="font-weight:normal">| C++</span></span><span class="url">github.com/phonehseng/DisplayFlip</span></div>
     <ul>
-      <li>Built a small Windows app that switches between monitor and TV setups with one button, moving windows and sound along with the display</li>
+      <li>Replaced digging through display settings with one button that moves a PC’s picture, windows, and sound between desk monitors and a TV</li>
     </ul>
   </div>
 
@@ -74,15 +79,15 @@
     <div class="row"><span>Service Technician</span><span>Apr 2026 – Aug 2026</span></div>
     <div class="row sub"><span>Micro Center</span><span>Fairfax, VA</span></div>
     <ul>
-      <li>Diagnosed and repaired customer desktop PCs, laptops, and Apple devices, performing board-level diagnostics, hardware, software, and stability testing, and GPU/driver troubleshooting; 12+ tickets a day</li>
-      <li>Explained repairs to customers in plain terms and advised them on hardware upgrades and custom builds</li>
+      <li>Found out why customers’ PCs, laptops, and Apple devices were failing by testing hardware, software, and drivers, then repaired them, handling 12+ repair tickets a day</li>
+      <li>Explained each problem in plain terms and helped customers choose upgrades and custom builds that fit their needs</li>
     </ul>
   </div>
   <div class="entry">
     <div class="row"><span>Customer Service Representative</span><span>Aug 2025 – Apr 2026</span></div>
     <div class="row sub"><span>Micro Center</span><span>Fairfax, VA</span></div>
     <ul>
-      <li>Ranked in the top 100 warranty sellers chainwide, attaching service plans on 13% of transactions vs. a 6.8% chain average and generating $5.03 in plan revenue per customer (chain average: $2.70)</li>
+      <li>Matched customers with protection plans on 13% of sales, nearly double the 6.8% company average, ranking in the top 100 sellers companywide</li>
       <li>Employee of the Month (GEAR Award), December 2025; promoted to Service Technician in April 2026</li>
     </ul>
   </div>
@@ -90,14 +95,14 @@
     <div class="row"><span>Member Services Representative</span><span>Oct 2024 – Aug 2025</span></div>
     <div class="row sub"><span>Planet Fitness</span><span>Chantilly, VA</span></div>
     <ul>
-      <li>Handled front-desk operations including member check-in, enrollment, billing transactions, and cancellations</li>
+      <li>Helped members with check-in, enrollment, billing, and cancellations at the front desk</li>
     </ul>
   </div>
 
   <h2>Skills</h2>
-  <p><b>Languages &amp; Tools:</b> Python, C, C++, Rust, JavaScript, TypeScript; Git, GitHub Actions, Cargo, Visual Studio, VS Code</p>
-  <p><b>AI:</b> Local LLMs (Ollama), Gemma/Gemini APIs, document search, fine-tuning, OpenCV</p>
-  <p><b>Technologies:</b> Flask, FastAPI, Docker, Google Cloud Run, Linux, Tauri, Svelte, PC hardware repair</p>
-  <p><b>Certifications:</b> Apple, HP, Dell, Lenovo (NGSP/DOA), and ASUS authorized repair; CPR</p>
+  <p><b>Programming:</b> Python, C, C++, Rust, JavaScript, TypeScript, HTML/CSS</p>
+  <p><b>Tools:</b> Git, GitHub Actions, Docker, Linux, Google Cloud, Flask, FastAPI, REST APIs, automated testing, VS Code</p>
+  <p><b>AI:</b> large language models (LLMs), Gemma/Gemini APIs, document search (RAG), fine-tuning, OpenCV</p>
+  <p><b>Certifications:</b> Apple, HP, Dell, Lenovo, and ASUS authorized repair; CPR</p>
 </body>
 </html>

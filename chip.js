@@ -23,6 +23,7 @@
 
   const url = i => `chip/${set}/${String(i).padStart(4, '0')}.webp?v=${VERSION}`;
 
+  // frames after the opening exist only in even numbers, see render/encode.py
   function pickSet() {
     const next = innerWidth / innerHeight < 0.85 ? 'tall' : 'wide';
     if (next === set) return;
@@ -40,7 +41,7 @@
     const add = i => i >= 0 && i < FRAMES && seen.add(i);
     if (still) return stills();
     if (scrollY < 10) for (let i = 0; i <= INTRO_END; i++) add(i);
-    for (const step of saving ? [16, 4] : [16, 8, 4, 2, 1]) for (let i = 0; i < FRAMES; i += step) add(i);
+    for (const step of saving ? [16, 4] : [16, 8, 4, 2]) for (let i = 0; i < FRAMES; i += step) add(i);
     return [...seen];
   }
 
@@ -112,7 +113,7 @@
     // reduced motion: one settled picture for each part, no scrubbing
     return films.flatMap(f => f.beats.map(restFrame));
   }
-  const restFrame = b => Math.round(b === main.beats[0] ? INTRO_END : b.from + (b.to - b.from) * (b.project ? 0.4 : 0.8));
+  const restFrame = b => b === main.beats[0] ? INTRO_END : 2 * Math.round((b.from + (b.to - b.from) * (b.project ? 0.4 : 0.8)) / 2);
 
   function measure() {
     for (const f of films) {
@@ -173,7 +174,13 @@
     last = t;
     const y = scrollY;
     const film = films.find(f => y + innerHeight > f.top && y < f.bottom);
-    if (!film) { active = null; rail.classList.remove('on'); return; }
+    if (!film) {
+      // the words are fixed to the screen, so they have to be cleared once the film is gone
+      if (active) films.forEach(words);
+      active = null;
+      rail.classList.remove('on');
+      return;
+    }
 
     const beat = film.beats.findLast(b => y >= b.top) || film.beats[0];
     let goal = beat.from + (beat.to - beat.from) * clamp((y - beat.top) / beat.height);
@@ -190,6 +197,7 @@
 
     // arriving at a film from elsewhere jumps straight to its frame, scrolling within it glides
     const jump = film !== active || still || Math.abs(goal - now) > 90;
+    if (film !== active) dirty = true;   // coming back to the same spot still has to show its words again
     active = film;
     const before = now;
     now = jump ? goal : now + (goal - now) * (1 - Math.exp(-dt * 11));
@@ -204,7 +212,7 @@
     for (let d = 1; d <= 9; d++) decode(i + d * way);
     decode(i - way);
     paint(film, i);
-    words(film);
+    films.forEach(words);
 
     // close-ups fill the screen with gold, so the side behind the words gets darker
     const shade = film === main ? ease(clamp((now - 68) / 26)) * (1 - ease(clamp((now - 470) / 25))) : 0;
@@ -264,7 +272,8 @@
   }));
   document.getElementById('demo-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => body.replaceChildren());
+  // the close event arrives late, so another demo may already be open by then
+  dialog.addEventListener('close', () => { if (!dialog.open) body.replaceChildren(); });
 
   // phone browsers resize the window as their toolbar hides, which must not disturb the picture
   let width = 0, height = 0;

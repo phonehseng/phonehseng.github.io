@@ -79,7 +79,7 @@ a { color: inherit; }
 .js .words:not(.on) { pointer-events: none; }
 .hero { --h: 150; }
 .last .words { justify-content: flex-end; }
-.last .words p { max-width: 15em; }
+.last .words p { max-width: 14em; }
 
 .layers { display: grid; gap: 0; width: min(21em, 100%); }
 .layers div { padding: 18px 0; border-top: 1px solid var(--line); opacity: 1; transition: opacity .5s; }

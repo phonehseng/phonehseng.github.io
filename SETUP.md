@@ -17,8 +17,8 @@ Edit `resume-source.html`, print it to `Phone-Hseng-Resume.pdf`, then run `pytho
 ```
 blender -b -P render/chip.py -- --out C:/chip-frames/wide --samples 160
 blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --samples 128
-python render/encode.py C:/chip-frames/wide chip/wide 1920 74
-python render/encode.py C:/chip-frames/tall chip/tall 900 72
+python render/encode.py C:/chip-frames/wide chip/wide 1920 60
+python render/encode.py C:/chip-frames/tall chip/tall 780 58
 ```
 
 Frames that already exist are skipped, so use a new folder after changing the scene. Then raise `VERSION` in `chip.js`, so returning visitors get the new frames.
