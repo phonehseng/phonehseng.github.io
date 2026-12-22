@@ -1,5 +1,5 @@
 # turns rendered png frames into the webp frames the page loads, adding a soft bloom around bright metal
-# run: python render/encode.py C:/chip-frames/wide chip/wide 2560 48
+# run: python render/encode.py C:/chip-frames/wide chip/wide 2240 40
 # or one picture: python render/encode.py C:/chip-frames/wide/0050.png chip/still-wide.webp 3840 80
 import os
 import sys

@@ -18,7 +18,7 @@ Edit `resume-source.html`, print it to `Phone-Hseng-Resume.pdf`, then run `pytho
 blender -b -P render/chip.py -- --out C:/chip-frames/wide --range 0 202 --scale 200 --samples 96
 blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --range 0 202 --scale 150 --samples 96
 blender -b -P render/chip.py -- --out C:/chip-frames/die --frames 520 --scale 200 --samples 128
-python render/encode.py C:/chip-frames/wide chip/wide 2560 48
+python render/encode.py C:/chip-frames/wide chip/wide 2240 40
 python render/encode.py C:/chip-frames/tall chip/tall 1170 50
 python render/encode.py C:/chip-frames/wide/0050.png chip/still-wide.webp 3840 80
 python render/encode.py C:/chip-frames/tall/0050.png chip/still-tall.webp 1350 80

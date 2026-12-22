@@ -216,6 +216,7 @@ dialog .quiet { margin-top: 12px; }
 }
 /* short, wide windows such as a phone on its side */
 @media (max-height: 560px) and (min-aspect-ratio: 17/20) {
+  .scrim { opacity: 1; }
   .words { padding-block: 56px 30px; gap: 10px; font-size: 15px; }
   .words h2 { font-size: 25px; }
   .words .lead { font-size: 16px; }
