@@ -55,4 +55,4 @@ Hosting instructions checked against GitHub's documentation on September 14, 202
 
 **Credits**
 
-The chip is an original model, drawn by `render/chip.py`. The typeface is [Geist](https://github.com/vercel/geist-font), SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. `letters-demo.mp4` and `atlas-demo.webp` come from the demo recordings in those projects' repositories. `og-image.jpg` is a frame of the film, shown when someone shares the link.
+The chip is an original model, drawn by `render/chip.py`. The typeface is [Geist](https://github.com/vercel/geist-font), SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. `clear-home-hd.webp` is a recording of Clear Home from when it was online. `letters-demo.mp4` and `atlas-demo.webp` come from the demo recordings in those projects' repositories. `og-image.jpg` is a frame of the film, shown when someone shares the link.
