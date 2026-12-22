@@ -1,28 +1,17 @@
 /* Shared look for the SMS program, privacy policy and terms pages (same palette and type as index.html). */
 :root {
   color-scheme: dark;
-  --paper: #0d100e;
-  --ink: #ebeee6;
-  --muted: #9ca598;
-  --line: #2c332c;
-  --accent: #bad78d;
-  --soft: #2a3123;
-  --sticker: #293923;
-  --card: #141913;
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: 'Segoe UI', Arial, sans-serif;
-  --mono: Consolas, 'Courier New', monospace;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --paper: #f7f5ee;
-  --ink: #242820;
-  --muted: #60645a;
-  --line: #d7d8cb;
-  --accent: #47632e;
-  --soft: #eee4d4;
-  --sticker: #dbe4bd;
-  --card: #efeee6;
+  --paper: #000;
+  --ink: #f6f0e4;
+  --muted: #b8ae9c;
+  --line: #2a251c;
+  --accent: #e3b04f;
+  --soft: #1f1a11;
+  --sticker: #4a3712;
+  --card: #0d0b07;
+  --serif: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Geist', 'Helvetica Neue', Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -54,26 +43,12 @@ a:hover { color: var(--accent); }
   background: var(--card);
 }
 .wordmark { text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -.3px; }
-.mark { color: var(--accent); font: italic 32px/.8 var(--serif); }
-.site-nav { display: flex; align-items: center; gap: 18px; font-size: 12px; flex-wrap: wrap; }
+.site-nav { display: flex; align-items: center; gap: 18px; font-size: 15px; flex-wrap: wrap; }
 .site-nav a { text-decoration: none; padding-block: 8px; }
 .site-nav a[aria-current="page"] { border-bottom: 1px solid var(--ink); }
-.theme-toggle {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: inherit;
-  border-radius: 4px;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.theme-toggle:hover { background: var(--soft); }
-.theme-toggle svg { width: 17px; height: 17px; }
 
 main { padding: 48px 0 24px; }
-.eyebrow { font: 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin: 0 0 10px; }
+.eyebrow { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
 h1 { font: 400 clamp(34px, 6vw, 48px)/1.1 var(--serif); letter-spacing: -.5px; margin: 0 0 14px; }
 h2 { font: 400 24px/1.25 var(--serif); margin: 40px 0 10px; }
 p, li { color: var(--ink); }
@@ -114,7 +89,7 @@ strong { font-weight: 700; }
   margin-top: 40px;
   padding: 22px 0 28px;
   color: var(--muted);
-  font: 11px/1.5 var(--mono);
+  font: 14px/1.5 var(--mono);
 }
 .site-footer nav { display: flex; gap: 16px; }
 

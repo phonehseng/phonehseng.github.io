@@ -1,23 +1,33 @@
 # Your personal website
 
-Double-click `index.html` to open it in your browser. The design, project descriptions, playful touches, and original résumé PDF are all inside that one file. No installation or separate PDF is needed. To edit the page, open `index.html` in a text editor, save your changes, and refresh the browser. When using Notepad's Save As, choose **All files** so it stays `index.html`, not `index.html.txt`.
+The home page is `index.html`, its look is `site.css`, and `chip.js` moves the chip as you scroll. The frames it shows are in `chip/wide` (computers) and `chip/tall` (phones). To see changes before publishing, run `python -m http.server` in this folder and open `http://localhost:8000`. Opening the file by double-clicking shows the words but not the chip, because browsers do not let a page opened that way load the frames.
 
-**Editing the page**
+**Change the words**
 
-Everything you would change lives near the top of the `<script>` block in `index.html`: the "right now" lines, the fact pills, and the scrapbook list. Images, logos, and the résumé PDF are embedded at the very bottom of the file so the page works as a single file; leave that block alone. Videos are too large to embed, so they sit next to `index.html` as plain files and must be uploaded with it.
+All text is plain HTML in `index.html`. Each `<section class="beat">` is one stop of the film, and `data-from` and `data-to` say which frames play while it is on screen.
 
-**Update your résumé or wording**
+**Update your résumé**
 
-The résumé download is embedded in the HTML. To replace it later, put a new PDF named `resume.pdf` beside `index.html`, then in the assets block at the bottom of the file change the `resumePdf` value to `'resume.pdf'`. Upload both files together from then on. The visible résumé summary and About text are separate HTML text, so update those too if needed.
+Edit `resume-source.html`, print it to `Phone-Hseng-Resume.pdf`, then run `python render/resume.py` to remake the picture that `resume.html` shows.
 
+**Render the chip again**
 
-You can edit project titles, descriptions, and links directly in the HTML. Project descriptions from private repositories are included in this website and will be visible when you publish it. Publishing this page does not change the repositories' permissions: the actual private code remains restricted, and visitors without access cannot open those repository links.
+`render/chip.py` builds and films the whole scene in Blender 5, so there is no model file to keep. A full set takes roughly half an hour on a fast graphics card.
+
+```
+blender -b -P render/chip.py -- --out C:/chip-frames/wide --samples 160
+blender -b -P render/chip.py -- --out C:/chip-frames/tall --portrait --samples 128
+python render/encode.py C:/chip-frames/wide chip/wide 1920 60
+python render/encode.py C:/chip-frames/tall chip/tall 780 58
+```
+
+Frames that already exist are skipped, so use a new folder after changing the scene. Then raise `VERSION` in `chip.js`, so returning visitors get the new frames.
 
 **Put your website on phonehseng.com**
 
 Your HTML file needs a host: a service that makes the files available online. GitHub Pages fits this plain HTML website and is available for public repositories on GitHub Free. Your domain's DNS settings then point visitors to that host. You can keep the domain where you purchased it. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 
-1. **Upload the website.** Create a public GitHub repository named `phonehseng.github.io`. Upload `index.html`, `.nojekyll`, and any video files that sit next to it. The original résumé is embedded, so a separate PDF is only needed if you switch to the replacement method above. Keep `index.html` at the top level; upload the contents, not an enclosing folder or ZIP. Include an empty `.nojekyll` file to serve the static files without Jekyll processing. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+1. **Upload the website.** Create a public GitHub repository named `phonehseng.github.io`. Upload everything in this folder, including `.nojekyll`. Keep `index.html` at the top level; upload the contents, not an enclosing folder or ZIP. Include an empty `.nojekyll` file to serve the static files without Jekyll processing. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 
 2. **Turn on hosting.** In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/(root)**, and click **Save**. Changes committed to that branch update the site. Check the published address shown on this page. [Configure publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -45,4 +55,4 @@ Hosting instructions checked against GitHub's documentation on September 14, 202
 
 **Credits**
 
-`trophy.png` (the trophy on the award line and badges) is the Trophy from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), MIT License, resized to 72 px. The moving project pictures are animated WebP files with a still underneath while they load: `clear-home-hd.webp` / `clear-home-hd.jpg` are a double-density (2200 × 1466) capture of clearhome.live's front page (its birds fly over the houses), `atlas-demo.webp` / `atlas-demo.jpg` come from the Atlas repository's demo recording, and `horror-game-bot.webp` / `horror-game-bot.jpg` from the FNAF Automations demo recording. `letters-demo.mp4` / `letters-demo.jpg` come from the Letters repository's demo recording (docs/media). In `index.html`, a tile's `data-clip` names its moving picture. `og-image.jpg` is a screenshot of the top of this page, shown when someone shares the link; retake it if the hero changes.
+The chip is an original model, drawn by `render/chip.py`. The typeface is [Geist](https://github.com/vercel/geist-font), SIL Open Font License, loaded from Google Fonts. The name on the lid is set in Segoe UI. `clear-home-hd.webp` is a recording of Clear Home from when it was online. `letters-demo.mp4` and `atlas-demo.webp` come from the demo recordings in those projects' repositories. `og-image.jpg` is a frame of the film, shown when someone shares the link.

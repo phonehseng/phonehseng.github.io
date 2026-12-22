@@ -1,0 +1,2 @@
+# keeps python's caches out of the repo
+__pycache__/
