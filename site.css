@@ -69,7 +69,7 @@ a { color: inherit; }
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px;
 }
 .words > * { max-width: 21em; }
-.words > h1, .words > h2 { max-width: 9em; }
+.words > h1, .words > h2 { max-width: 6em; }
 .words > p { color: var(--soft); }
 .words .lead { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; max-width: 16em; }
 .words .award { color: var(--gold); font-weight: 500; margin-top: -8px; }
@@ -139,6 +139,7 @@ dialog .quiet { margin-top: 12px; }
   .scrim { background: linear-gradient(0deg, #000 12%, #000e 38%, #0008 52%, #0000 68%); }
   .words { justify-content: flex-end; padding-bottom: 76px; gap: 14px; }
   .words > *, .words .lead { max-width: 25em; }
+  .words > h1, .words > h2 { max-width: none; }
   .words > h1 br { display: none; }
   .hero .words, .last .words { padding-bottom: 44px; }
   .words .award { margin-top: -4px; }

@@ -207,7 +207,7 @@
     words(film);
 
     // close-ups fill the screen with gold, so the side behind the words gets darker
-    const shade = film === main ? ease(clamp((now - 84) / 40)) * (1 - ease(clamp((now - 470) / 25))) : 0;
+    const shade = film === main ? ease(clamp((now - 68) / 26)) * (1 - ease(clamp((now - 470) / 25))) : 0;
     film.scrim.style.setProperty('--shade', shade.toFixed(3));
     rail.classList.toggle('on', film === main && now > DIE[0] && now < DIE[1]);
     for (const [b, btn] of tabs) {
