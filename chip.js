@@ -1,182 +1,69 @@
-// opens and closes the rendered chip at the top of the home page, over and over, and plays the project previews below it
+// plays the chip video at the top of the home page and the project previews below it
+// they are ordinary videos, so the browser keeps them moving while someone scrolls
 'use strict';
 
 (() => {
-  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const ease = x => x * x * (3 - 2 * x);
-
   // ---------- the chip ----------
 
-  const REST = 50;               // frames 0 to 50 play once by themselves: light finds the chip
-  const LAST = 202;              // the layers hang open
-  const PACE = 28;               // frames a second, averaged over one opening or closing
-  const OPEN = 1.2, CLOSED = 2.6; // seconds it waits at each end
-  const KEEP = 16;               // decoded frames held at once, about 240 MB at full size
-  const VERSION = 2;             // raise this when the frames are rendered again
-
   // the page leaves the js class off for visitors who get a still picture instead
-  if (document.documentElement.classList.contains('js')) openChip();
+  if (document.documentElement.classList.contains('js')) playChip();
 
-  function openChip() {
+  function playChip() {
+    // seconds into the video when the open chip reaches behind the words. render/film.py sets the pace
+    const SHADE_FROM = 2.2, SHADE_TO = 11.3;
+
     const stage = document.querySelector('.stage');
-    const canvas = stage.querySelector('canvas');
+    const video = stage.querySelector('video');
+    const play = () => video.play().catch(() => { /* the still picture stays up if the browser says no */ });
 
     // two renders exist: a wide one, and a tall one framed for phones
-    let set = '';
-    let files = [];              // compressed frames
-    let decoded = new Map();     // the few ready to draw
-    let decoding = new Set();
-    let now = 0;                 // the frame on screen, with a fraction
-    let intro = true;
-    let ready = false;           // enough frames are here for the chip to move smoothly
-    let clock = 0;               // seconds spent playing. it stops while the chip is off screen
-    let leg = null;              // the opening or closing under way
-    let drawn = -1, last = 0;
-    const began = performance.now();
-
-    function startLeg(to, wait) {
-      leg = { from: now, to, start: clock + wait, time: Math.abs(to - now) / PACE };
+    const tall = matchMedia('(max-aspect-ratio: 17/20)');
+    function choose() {
+      stage.classList.remove('playing', 'shaded');
+      video.src = tall.matches ? video.dataset.tall : video.dataset.wide;
+      play();
     }
+    tall.addEventListener('change', choose);
 
-    // where the chip is at this moment. each leg is followed by a pause and then the way back
-    function position() {
-      if (clock > leg.start + leg.time) {
-        now = leg.to;
-        startLeg(leg.to === LAST ? REST : LAST, leg.to === LAST ? OPEN : CLOSED);
-      }
-      return leg.from + (leg.to - leg.from) * ease(clamp((clock - leg.start) / leg.time));
-    }
-
-    async function load() {
-      const mine = set;
-      const fetchAll = async queue => {
-        const worker = async () => {
-          while (queue.length && mine === set) {
-            const i = queue.shift();
-            try {
-              const r = await fetch(`chip/${mine}/${String(i).padStart(4, '0')}.webp?v=${VERSION}`);
-              if (r.ok) {
-                const file = await r.blob();
-                if (mine === set) files[i] = file;
-              }
-            } catch { /* a missed frame is covered by its neighbours */ }
-          }
-        };
-        await Promise.all(Array.from({ length: 8 }, worker));
-      };
-      const range = (from, step) => Array.from({ length: Math.floor((LAST - from) / step) + 1 }, (_, n) => from + n * step);
-
-      if (intro) await fetchAll(range(0, 1).slice(0, REST));
-      // every other frame is enough to start moving, and the rest fill in behind
-      await fetchAll(range(REST, 2));
-      if (mine === set && files[LAST]) ready = true;
-      await fetchAll(range(REST + 1, 2));
-    }
-
-    function nearest(i, has) {
-      for (let d = 0; d <= LAST; d++) {
-        if (has(i - d)) return i - d;
-        if (has(i + d)) return i + d;
-      }
-      return -1;
-    }
-
-    function decode(i) {
-      if (!files[i] || decoded.has(i) || decoding.has(i)) return;
-      const mine = set;
-      decoding.add(i);
-      createImageBitmap(files[i]).then(b => {
-        if (mine !== set) return b.close();
-        decoding.delete(i);
-        decoded.set(i, b);
-        while (decoded.size > KEEP) {
-          // drop whichever frame is furthest from where we are
-          const far = [...decoded.keys()].reduce((a, k) => Math.abs(k - now) > Math.abs(a - now) ? k : a);
-          decoded.get(far).close();
-          decoded.delete(far);
-        }
-      }, () => decoding.delete(i));
-    }
-
-    function paint() {
-      const k = nearest(Math.round(now), x => decoded.has(x));
-      if (k < 0 || k === drawn) return;
-      const b = decoded.get(k);
-      const s = Math.max(canvas.width / b.width, canvas.height / b.height);
-      const w = b.width * s, h = b.height * s;
-      // when the sides are cropped, keep the right of the picture, where the chip is. site.css crops the still the same way
-      const x = (canvas.width - w) * (set === 'wide' ? 0.68 : 0.5);
-      canvas.getContext('2d', { alpha: false }).drawImage(b, x, (canvas.height - h) / 2, w, h);
-      drawn = k;
-    }
-
-    function tick(t) {
-      requestAnimationFrame(tick);
-      const dt = Math.min(0.05, (t - last) / 1000);
-      last = t;
-      if (scrollY > stage.offsetHeight) return;
-
-      const before = now;
-      if (intro) {
-        // wait for the opening frames, then play them at 30 a second. never hold the page up for them
-        if (files[Math.min(REST, Math.floor(now) + 3)]) now += dt * 30;
-        if (now >= REST || t - began > 3500) { intro = false; now = REST; }
-      } else if (ready) {
-        clock += dt;
-        if (!leg) startLeg(LAST, OPEN);
-        now = position();
-      }
-
-      const i = Math.round(now), way = now < before ? -1 : 1;
-      decode(nearest(i, x => files[x]));
-      for (let d = 1; d <= 8; d++) decode(i + d * way);
-      paint();
-      // at rest the sharper still takes over from the film
-      stage.classList.toggle('resting', !intro && now === REST);
-      // the open chip reaches behind the words, so their side gets darker with it
-      stage.style.setProperty('--shade', ease(clamp((now - 66) / 30)).toFixed(3));
-    }
-
-    let width = 0, height = 0;
-    function resize() {
-      // phone browsers resize the window as their toolbar hides, which must not disturb the picture
-      if (innerWidth === width && Math.abs(innerHeight - height) < 120) return;
-      width = innerWidth;
-      height = innerHeight;
-      const box = canvas.getBoundingClientRect();
-      const ratio = Math.min(devicePixelRatio || 1, 2560 / box.width);
-      canvas.width = Math.round(box.width * ratio);
-      canvas.height = Math.round(box.height * ratio);
-      drawn = -1;
-      const next = innerWidth / innerHeight < 0.85 ? 'tall' : 'wide';
-      if (next === set) return;
-      // the other render starts over from the closed chip
-      if (set) { intro = false; now = REST; }
-      set = next;
-      ready = false;
-      leg = null;
-      files = [];
-      decoded.forEach(b => b.close());
-      decoded = new Map();
-      decoding = new Set();
-      load();
-    }
-    addEventListener('resize', resize);
-    resize();
-    requestAnimationFrame(tick);
+    // the still picture stays underneath until the video is really moving
+    video.addEventListener('playing', () => stage.classList.add('playing'));
+    video.addEventListener('timeupdate', () => {
+      stage.classList.toggle('shaded', video.currentTime > SHADE_FROM && video.currentTime < SHADE_TO);
+    });
+    // a phone saving battery only starts a video after a touch, and any browser may pause one in the background
+    addEventListener('touchend', () => { if (video.paused) play(); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && video.paused) play(); });
+    choose();
   }
 
   // ---------- project previews ----------
 
-  // a preview loads and plays only while it is on screen
+  // a preview loads as it comes near the screen and plays for as long as any of it shows
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const watch = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) target.play().catch(() => { /* the poster stays up if the browser says no */ });
       else target.pause();
     }
-  }, { threshold: 0.35 });
+  }, { rootMargin: '200px' });
   if (!calm) document.querySelectorAll('.shot video').forEach(v => watch.observe(v));
+
+  // most previews are bright windows on a black page, so each one fades in once its picture is here and it is on screen
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      const picture = new Image();
+      picture.onload = picture.onerror = () => target.classList.remove('waiting');
+      picture.src = target.querySelector('video').poster;
+    }
+  }, { threshold: 0.1 });
+  if (!calm) document.querySelectorAll('.shot').forEach(shot => {
+    // the same picture sits behind the video, so nothing blinks when the video takes over from it
+    shot.style.backgroundImage = `url("${shot.querySelector('video').poster}")`;
+    shot.classList.add('waiting');
+    reveal.observe(shot);
+  });
 
   // clicking one opens it large, with controls
   const dialog = document.getElementById('demo');

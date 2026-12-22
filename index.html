@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Geist:wght@300..600&display=swap">
-  <link rel="stylesheet" href="site.css?v=566fcac7">
+  <link rel="stylesheet" href="site.css?v=f35f0599">
   <script>
     // the moving chip is for visitors who are fine with motion and a larger download. everyone else gets a still picture
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('js');
@@ -48,7 +48,7 @@
         <source media="(max-aspect-ratio: 17/20)" srcset="chip/still-tall.webp?v=7e693e5b">
         <img src="chip/still-wide.webp?v=8da33eac" alt="">
       </picture>
-      <canvas aria-hidden="true"></canvas>
+      <video data-wide="chip/open-wide.mp4?v=26c692cf" data-tall="chip/open-tall.mp4?v=27a2b07d" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div class="scrim"></div>
       <div class="words">
         <h1>Phone <br>Hseng</h1>
@@ -84,7 +84,7 @@
           </div>
         </div>
         <button class="shot" type="button" aria-label="Clear Home: browsing verified homes on a map">
-            <video src="previews/clear-home.mp4?v=dcda6505" poster="previews/clear-home.jpg?v=cb0088ee" width="1600" height="800" muted loop playsinline preload="none"></video>
+            <video src="previews/clear-home.mp4?v=dcda6505" poster="previews/clear-home.jpg?v=ef828a59" width="1600" height="800" muted loop playsinline preload="none"></video>
           </button>
       </section>
 
@@ -116,7 +116,7 @@
       <section class="grid" aria-label="More projects">
         <article>
           <button class="shot" type="button" aria-label="Letters: editing the text of a lab report">
-            <video src="previews/letters.mp4?v=ae2dd499" poster="previews/letters.jpg?v=664a82eb" width="1280" height="800" muted loop playsinline preload="none"></video>
+            <video src="previews/letters.mp4?v=ae2dd499" poster="previews/letters.jpg?v=3f3cf4b6" width="1280" height="800" muted loop playsinline preload="none"></video>
           </button>
           <h2>Letters</h2>
           <p>A desktop PDF editor for students. It edits a PDF’s own text and turns PDFs into Word files without scrambling the layout.</p>
@@ -125,7 +125,7 @@
         </article>
         <article>
           <button class="shot" type="button" aria-label="Learning lab: a network teaching itself chess">
-            <video src="previews/learning-lab.mp4?v=aaf5cbe7" poster="previews/learning-lab.jpg?v=35da3bac" width="1280" height="758" muted loop playsinline preload="none"></video>
+            <video src="previews/learning-lab.mp4?v=aaf5cbe7" poster="previews/learning-lab.jpg?v=453c01f9" width="1280" height="758" muted loop playsinline preload="none"></video>
           </button>
           <h2>Self-play learning lab</h2>
           <p>A neural network I wrote without any ML library. It plays chess against itself, learns from the results, and charts what it thinks each piece is worth as it goes.</p>
@@ -142,7 +142,7 @@
         </article>
         <article>
           <button class="shot" type="button" aria-label="DisplayFlip: a drawing of one button moving a window to the TV and back">
-            <video src="previews/displayflip.mp4?v=89131e07" poster="previews/displayflip.jpg?v=111c4378" width="1280" height="800" muted loop playsinline preload="none"></video>
+            <video src="previews/displayflip.mp4?v=89131e07" poster="previews/displayflip.jpg?v=911112be" width="1280" height="800" muted loop playsinline preload="none"></video>
           </button>
           <h2>DisplayFlip</h2>
           <p>One button moves a Windows desktop between monitors and a TV, with the windows and sound following. The whole program is 770 KB.</p>
@@ -194,7 +194,7 @@
     <button type="button" class="quiet" id="demo-close">Close</button>
   </dialog>
 
-  <script src="chip.js?v=55c6c2d7"></script>
+  <script src="chip.js?v=6f1efc21"></script>
   <script src="compiler/try.js?v=1925dc14"></script>
 </body>
 </html>
