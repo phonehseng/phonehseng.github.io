@@ -1,0 +1,2 @@
+# rendered frames only partly made, test output and python caches stay out of the repo
+__pycache__/
