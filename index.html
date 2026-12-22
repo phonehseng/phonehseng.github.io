@@ -22,10 +22,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Geist:wght@300..600&display=swap">
-  <link rel="stylesheet" href="site.css?v=48b43f12">
+  <link rel="stylesheet" href="site.css?v=566fcac7">
   <script>
-    // the scrolling chip needs scripts and a visitor who is fine with motion. everyone else gets a still picture
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
+    // the moving chip is for visitors who are fine with motion and a larger download. everyone else gets a still picture
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('js');
   </script>
 </head>
 <body>
@@ -42,37 +42,35 @@
   </header>
 
   <main id="top">
-    <!-- the picture stays put while this section scrolls by, and the chip opens -->
-    <div class="film" id="film">
-      <div class="stage">
-        <picture aria-hidden="true">
-          <source media="(max-aspect-ratio: 17/20)" srcset="chip/still-tall.webp?v=7e693e5b">
-          <img src="chip/still-wide.webp?v=8da33eac" alt="">
-        </picture>
-        <canvas aria-hidden="true"></canvas>
-        <div class="scrim"></div>
-        <div class="words hero up">
-          <h1>Phone <br>Hseng</h1>
-          <p class="lead">Computer science at Virginia Tech, class of 2028. I build software people can use, and I’m looking for a summer internship.</p>
-          <p class="actions">
-            <a class="button" href="resume.html">Résumé</a>
-            <a class="quiet" href="mailto:phone@vt.edu">Email me</a>
-            <a class="quiet" href="https://github.com/phonehseng">GitHub</a>
-          </p>
-        </div>
-        <div class="words skills">
-          <h2>What I work with</h2>
-          <!-- each row lights as its metal layer lifts. data-lit is how far down the section that is, from 0 to 1 -->
-          <dl class="layers">
-            <div data-lit="0.3"><dt>Languages</dt><dd>Python, C, C++, Rust, JavaScript, TypeScript</dd></div>
-            <div data-lit="0.48"><dt>AI</dt><dd>LLMs, document search, fine-tuning, OpenCV</dd></div>
-            <div data-lit="0.66"><dt>Systems</dt><dd>Linux, Docker, Google Cloud, Flask, FastAPI, Git</dd></div>
-          </dl>
-        </div>
+    <!-- the chip opens and closes by itself here -->
+    <div class="stage">
+      <picture aria-hidden="true">
+        <source media="(max-aspect-ratio: 17/20)" srcset="chip/still-tall.webp?v=7e693e5b">
+        <img src="chip/still-wide.webp?v=8da33eac" alt="">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="scrim"></div>
+      <div class="words">
+        <h1>Phone <br>Hseng</h1>
+        <p class="lead">Computer science at Virginia Tech, class of 2028. I build software people can use, and I’m looking for a summer internship.</p>
+        <p class="actions">
+          <a class="button" href="resume.html">Résumé</a>
+          <a class="quiet" href="mailto:phone@vt.edu">Email me</a>
+          <a class="quiet" href="https://github.com/phonehseng">GitHub</a>
+        </p>
       </div>
     </div>
 
     <div class="page">
+      <section class="skills" aria-labelledby="skills">
+        <h2 id="skills">What I work with</h2>
+        <dl>
+          <div><dt>Languages</dt><dd>Python, C, C++, Rust, JavaScript, TypeScript</dd></div>
+          <div><dt>AI</dt><dd>LLMs, document search, fine-tuning, OpenCV</dd></div>
+          <div><dt>Systems</dt><dd>Linux, Docker, Google Cloud, Flask, FastAPI, Git</dd></div>
+        </dl>
+      </section>
+
       <section class="feature" id="work" aria-labelledby="clear-home">
         <div class="feature-words">
           <div>
@@ -196,7 +194,7 @@
     <button type="button" class="quiet" id="demo-close">Close</button>
   </dialog>
 
-  <script src="chip.js?v=9a3e6544"></script>
+  <script src="chip.js?v=55c6c2d7"></script>
   <script src="compiler/try.js?v=1925dc14"></script>
 </body>
 </html>
